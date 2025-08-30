@@ -236,16 +236,16 @@ export class DatabaseStorage implements IStorage {
       let qualifies = false;
 
       // Check qualification criteria
-      if (badge.pointsRequired && user.kibblePoints >= badge.pointsRequired) {
+      if (badge.pointsRequired && (user.kibblePoints || 0) >= badge.pointsRequired) {
         qualifies = true;
       }
-      if (badge.reportsRequired && user.totalReports >= badge.reportsRequired) {
+      if (badge.reportsRequired && (user.totalReports || 0) >= badge.reportsRequired) {
         qualifies = true;
       }
-      if (badge.validationsRequired && user.totalValidations >= badge.validationsRequired) {
+      if (badge.validationsRequired && (user.totalValidations || 0) >= badge.validationsRequired) {
         qualifies = true;
       }
-      if (badge.accuracyRequired && user.validationAccuracy >= badge.accuracyRequired) {
+      if (badge.accuracyRequired && (user.validationAccuracy || 0) >= badge.accuracyRequired) {
         qualifies = true;
       }
 
@@ -318,6 +318,10 @@ export class DatabaseStorage implements IStorage {
       
       result.push({
         ...user,
+        kibblePoints: user.kibblePoints || 0,
+        totalReports: user.totalReports || 0,
+        totalValidations: user.totalValidations || 0,
+        validationAccuracy: user.validationAccuracy || 0,
         badges: userBadgesList,
         rank: i + 1,
       });

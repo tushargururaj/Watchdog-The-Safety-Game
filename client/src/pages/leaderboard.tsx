@@ -8,15 +8,15 @@ import BadgeDisplay from "@/components/badge-display";
 export default function Leaderboard() {
   const { user } = useAuth();
   
-  const { data: leaderboard, isLoading } = useQuery({
+  const { data: leaderboard, isLoading } = useQuery<any[]>({
     queryKey: ["/api/leaderboard"],
   });
 
-  const { data: availableBadges } = useQuery({
+  const { data: availableBadges } = useQuery<any[]>({
     queryKey: ["/api/badges"],
   });
 
-  const { data: userRank } = useQuery({
+  const { data: userRank } = useQuery<{ rank: number }>({
     queryKey: [`/api/users/${user?.id}/rank`],
     enabled: !!user?.id,
   });
@@ -80,7 +80,7 @@ export default function Leaderboard() {
                       {topThree[1].firstName || 'Guardian'}
                     </div>
                     <div className="text-purple-100 text-sm mb-2" data-testid="leaderboard-second-points">
-                      {topThree[1].kibblePoints.toLocaleString()} points
+                      {topThree[1].kibblePoints?.toLocaleString() || '0'} points
                     </div>
                     <div className="text-6xl">🥈</div>
                   </div>
@@ -99,7 +99,7 @@ export default function Leaderboard() {
                       {topThree[0].firstName || 'Champion'}
                     </div>
                     <div className="text-purple-100 mb-2" data-testid="leaderboard-first-points">
-                      {topThree[0].kibblePoints.toLocaleString()} points
+                      {topThree[0].kibblePoints?.toLocaleString() || '0'} points
                     </div>
                     <div className="text-7xl">🥇</div>
                     <div className="text-yellow-300 text-sm font-medium">Community Hero</div>
@@ -119,7 +119,7 @@ export default function Leaderboard() {
                       {topThree[2].firstName || 'Guardian'}
                     </div>
                     <div className="text-purple-100 text-sm mb-2" data-testid="leaderboard-third-points">
-                      {topThree[2].kibblePoints.toLocaleString()} points
+                      {topThree[2].kibblePoints?.toLocaleString() || '0'} points
                     </div>
                     <div className="text-6xl">🥉</div>
                   </div>
@@ -160,7 +160,7 @@ export default function Leaderboard() {
                           {isCurrentUser ? 'You' : (player.firstName || 'Guardian')}
                         </div>
                         <div className="text-sm text-muted-foreground">
-                          {player.totalReports} reports • {player.totalValidations} validations
+                          {player.totalReports || 0} reports • {player.totalValidations || 0} validations
                         </div>
                       </div>
                       <div className="flex items-center space-x-2">
@@ -172,7 +172,7 @@ export default function Leaderboard() {
                       </div>
                       <div className="text-right">
                         <div className={`font-bold ${isCurrentUser ? 'text-primary' : 'text-card-foreground'}`} data-testid={`player-points-${player.id}`}>
-                          {player.kibblePoints.toLocaleString()}
+                          {player.kibblePoints?.toLocaleString() || '0'}
                         </div>
                         <div className="text-sm text-muted-foreground">points</div>
                       </div>
@@ -199,7 +199,7 @@ export default function Leaderboard() {
                       <div className="flex-1">
                         <div className="font-semibold text-primary">You</div>
                         <div className="text-sm text-muted-foreground">
-                          {currentUserData.totalReports} reports • {currentUserData.totalValidations} validations
+                          {currentUserData.totalReports || 0} reports • {currentUserData.totalValidations || 0} validations
                         </div>
                       </div>
                       <div className="flex items-center space-x-2">
@@ -211,7 +211,7 @@ export default function Leaderboard() {
                       </div>
                       <div className="text-right">
                         <div className="font-bold text-primary" data-testid="current-user-points">
-                          {currentUserData.kibblePoints.toLocaleString()}
+                          {currentUserData.kibblePoints?.toLocaleString() || '0'}
                         </div>
                         <div className="text-sm text-muted-foreground">points</div>
                       </div>

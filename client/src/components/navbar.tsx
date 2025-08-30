@@ -54,7 +54,7 @@ export default function Navbar() {
             <div className="hidden sm:flex items-center space-x-2 bg-accent px-3 py-1 rounded-full">
               <span className="text-lg">🦴</span>
               <span className="font-semibold text-accent-foreground" data-testid="nav-kibble-points">
-                {user?.kibblePoints?.toLocaleString() || '0'}
+                {(user as any)?.kibblePoints?.toLocaleString() || '0'}
               </span>
             </div>
             

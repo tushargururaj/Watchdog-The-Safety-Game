@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -23,6 +23,10 @@ export default function Woof() {
   const [selectedType, setSelectedType] = useState<string>("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  
+  const { data: userBadges } = useQuery<any[]>({
+    queryKey: ["/api/badges"],
+  });
 
   const form = useForm<InsertReport>({
     resolver: zodResolver(insertReportSchema),

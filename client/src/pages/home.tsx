@@ -13,7 +13,7 @@ export default function Home() {
     enabled: !!user?.id,
   });
 
-  const { data: userRank } = useQuery({
+  const { data: userRank } = useQuery<{ rank: number }>({
     queryKey: [`/api/users/${user?.id}/rank`],
     enabled: !!user?.id,
   });
@@ -31,7 +31,7 @@ export default function Home() {
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
-              Welcome back, {user?.firstName || 'Guardian'}! 🎯
+              Welcome back, {(user as any)?.firstName || 'Guardian'}! 🎯
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8">
@@ -43,28 +43,28 @@ export default function Home() {
               <Card className="bg-card/70 backdrop-blur-sm">
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl mb-1">🦴</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-kibble-points">{user?.kibblePoints || 0}</div>
+                  <div className="text-xl font-bold text-foreground" data-testid="user-kibble-points">{(user as any)?.kibblePoints || 0}</div>
                   <div className="text-sm text-muted-foreground">Kibble Points</div>
                 </CardContent>
               </Card>
               <Card className="bg-card/70 backdrop-blur-sm">
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl mb-1">📍</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-reports">{user?.totalReports || 0}</div>
+                  <div className="text-xl font-bold text-foreground" data-testid="user-reports">{(user as any)?.totalReports || 0}</div>
                   <div className="text-sm text-muted-foreground">Reports</div>
                 </CardContent>
               </Card>
               <Card className="bg-card/70 backdrop-blur-sm">
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl mb-1">✅</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-validations">{user?.totalValidations || 0}</div>
+                  <div className="text-xl font-bold text-foreground" data-testid="user-validations">{(user as any)?.totalValidations || 0}</div>
                   <div className="text-sm text-muted-foreground">Validations</div>
                 </CardContent>
               </Card>
               <Card className="bg-card/70 backdrop-blur-sm">
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl mb-1">🏆</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-rank">#{userRank?.rank || '?'}</div>
+                  <div className="text-xl font-bold text-foreground" data-testid="user-rank">#{(userRank as any)?.rank || '?'}</div>
                   <div className="text-sm text-muted-foreground">Rank</div>
                 </CardContent>
               </Card>

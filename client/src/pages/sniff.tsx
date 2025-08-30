@@ -18,7 +18,7 @@ export default function Sniff() {
     refetchOnMount: true,
   });
 
-  const { data: userValidations } = useQuery({
+  const { data: userValidations } = useQuery<any[]>({
     queryKey: [`/api/users/${user?.id}/validations`],
     enabled: !!user?.id,
   });
@@ -84,7 +84,7 @@ export default function Sniff() {
     
     const total = userValidations.length;
     // For demo purposes, assume 87% accuracy
-    const accuracy = user?.validationAccuracy || 0;
+    const accuracy = (user as any)?.validationAccuracy || 0;
     const correct = Math.round(total * accuracy);
     
     return { correct, total, accuracy: accuracy * 100 };

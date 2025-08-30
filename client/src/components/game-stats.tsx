@@ -2,7 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function GameStats() {
-  const { data: stats } = useQuery({
+  const { data: stats } = useQuery<{
+    activeUsers: number;
+    reports: number;
+    badges: number;
+    validations: number;
+  }>({
     queryKey: ["/api/stats"],
   });
 

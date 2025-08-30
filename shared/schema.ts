@@ -34,10 +34,10 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
-  kibblePoints: integer("kibble_points").default(0),
-  totalReports: integer("total_reports").default(0),
-  totalValidations: integer("total_validations").default(0),
-  validationAccuracy: real("validation_accuracy").default(0),
+  kibblePoints: integer("kibble_points").notNull().default(0),
+  totalReports: integer("total_reports").notNull().default(0),
+  totalValidations: integer("total_validations").notNull().default(0),
+  validationAccuracy: real("validation_accuracy").notNull().default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -129,7 +129,6 @@ export const userBadgesRelations = relations(userBadges, ({ one }) => ({
 export const insertReportSchema = createInsertSchema(reports).omit({
   id: true,
   userId: true,
-  aiClassification: true,
   validationCount: true,
   positiveValidations: true,
   status: true,

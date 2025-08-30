@@ -5,11 +5,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import IncidentCard from "@/components/incident-card";
 
 export default function Protect() {
-  const { data: mapIncidents } = useQuery({
+  const { data: mapIncidents } = useQuery<any[]>({
     queryKey: ["/api/map/incidents"],
   });
 
-  const { data: recentReports } = useQuery({
+  const { data: recentReports } = useQuery<any[]>({
     queryKey: ["/api/reports"],
   });
 
@@ -61,7 +61,7 @@ export default function Protect() {
                     <p className="text-lg font-medium text-gray-700 dark:text-gray-300">Interactive Mapbox Heatmap</p>
                     <p className="text-sm text-gray-600 dark:text-gray-400">Integration with real-time incident data</p>
                     <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
-                      {mapIncidents?.length || 0} incidents plotted
+                      {(mapIncidents as any)?.length || 0} incidents plotted
                     </p>
                   </div>
                 </div>
