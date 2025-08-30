@@ -32,91 +32,71 @@ export default function Home() {
     );
   }
 
+  // Debug: Add simple visible content to test
   return (
-    <div className="min-h-screen bg-background">
-      {/* Welcome Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700 pt-24">
-        <div className="container mx-auto px-4 py-16">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="flex justify-center mb-6">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 flex items-center justify-center text-3xl">
-                🐾
-              </div>
+    <div className="min-h-screen bg-white text-black p-8">
+      <div className="max-w-4xl mx-auto pt-24">
+        <h1 className="text-4xl font-bold mb-8 text-black">
+          🐾 Welcome to Watchdog, {(user as any)?.firstName || 'Guardian'}!
+        </h1>
+        
+        <div className="bg-blue-100 p-8 rounded-lg mb-8">
+          <h2 className="text-2xl font-bold mb-4 text-black">Your Stats</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="bg-white p-4 rounded text-center">
+              <div className="text-2xl mb-2">🦴</div>
+              <div className="text-xl font-bold">{(user as any)?.kibblePoints || 0}</div>
+              <div className="text-sm">Kibble Points</div>
             </div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
-              Welcome back, {(user as any)?.firstName || 'Guardian'}! 🎯
-            </h1>
-            
-            <p className="text-xl text-muted-foreground mb-8">
-              Ready to protect your community and earn more Kibble Points?
-            </p>
-
-            {/* User Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-              <Card className="bg-card/70 backdrop-blur-sm">
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl mb-1">🦴</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-kibble-points">{(user as any)?.kibblePoints || 0}</div>
-                  <div className="text-sm text-muted-foreground">Kibble Points</div>
-                </CardContent>
-              </Card>
-              <Card className="bg-card/70 backdrop-blur-sm">
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl mb-1">📍</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-reports">{(user as any)?.totalReports || 0}</div>
-                  <div className="text-sm text-muted-foreground">Reports</div>
-                </CardContent>
-              </Card>
-              <Card className="bg-card/70 backdrop-blur-sm">
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl mb-1">✅</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-validations">{(user as any)?.totalValidations || 0}</div>
-                  <div className="text-sm text-muted-foreground">Validations</div>
-                </CardContent>
-              </Card>
-              <Card className="bg-card/70 backdrop-blur-sm">
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl mb-1">🏆</div>
-                  <div className="text-xl font-bold text-foreground" data-testid="user-rank">#{(userRank as any)?.rank || '?'}</div>
-                  <div className="text-sm text-muted-foreground">Rank</div>
-                </CardContent>
-              </Card>
+            <div className="bg-white p-4 rounded text-center">
+              <div className="text-2xl mb-2">📍</div>
+              <div className="text-xl font-bold">{(user as any)?.totalReports || 0}</div>
+              <div className="text-sm">Reports</div>
             </div>
-
-            {/* Quick Actions */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Link href="/woof">
-                <Button className="w-full bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-6 rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" data-testid="button-woof">
-                  <span className="mr-2">🐺</span>
-                  Report Incident
-                </Button>
-              </Link>
-              <Link href="/sniff">
-                <Button className="w-full bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-6 rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" data-testid="button-sniff">
-                  <span className="mr-2">👃</span>
-                  Validate Reports
-                </Button>
-              </Link>
-              <Link href="/protect">
-                <Button className="w-full bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white py-6 rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" data-testid="button-protect">
-                  <span className="mr-2">🛡️</span>
-                  View Map
-                </Button>
-              </Link>
-              <Link href="/leaderboard">
-                <Button className="w-full bg-gradient-to-br from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white py-6 rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" data-testid="button-leaderboard">
-                  <span className="mr-2">🏆</span>
-                  Leaderboard
-                </Button>
-              </Link>
+            <div className="bg-white p-4 rounded text-center">
+              <div className="text-2xl mb-2">✅</div>
+              <div className="text-xl font-bold">{(user as any)?.totalValidations || 0}</div>
+              <div className="text-sm">Validations</div>
+            </div>
+            <div className="bg-white p-4 rounded text-center">
+              <div className="text-2xl mb-2">🏆</div>
+              <div className="text-xl font-bold">#{(userRank as any)?.rank || '?'}</div>
+              <div className="text-sm">Rank</div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Community Stats */}
-      <GameStats />
+        
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <Link href="/woof">
+            <div className="bg-blue-500 hover:bg-blue-600 text-white p-6 rounded-xl text-center cursor-pointer">
+              <div className="text-3xl mb-2">🐺</div>
+              <div className="font-bold">Woof!</div>
+              <div className="text-sm">Report Incident</div>
+            </div>
+          </Link>
+          <Link href="/sniff">
+            <div className="bg-yellow-500 hover:bg-yellow-600 text-white p-6 rounded-xl text-center cursor-pointer">
+              <div className="text-3xl mb-2">👃</div>
+              <div className="font-bold">Sniff</div>
+              <div className="text-sm">Validate Reports</div>
+            </div>
+          </Link>
+          <Link href="/protect">
+            <div className="bg-orange-500 hover:bg-orange-600 text-white p-6 rounded-xl text-center cursor-pointer">
+              <div className="text-3xl mb-2">🛡️</div>
+              <div className="font-bold">Protect</div>
+              <div className="text-sm">Safety Map</div>
+            </div>
+          </Link>
+          <Link href="/leaderboard">
+            <div className="bg-purple-500 hover:bg-purple-600 text-white p-6 rounded-xl text-center cursor-pointer">
+              <div className="text-3xl mb-2">🏆</div>
+              <div className="font-bold">Leaderboard</div>
+              <div className="text-sm">Pack Rankings</div>
+            </div>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
