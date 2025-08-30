@@ -1,16 +1,4 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
-import { insertReportSchema, type InsertReport } from "@shared/schema";
-import { isUnauthorizedError } from "@/lib/authUtils";
 
 const incidentTypes = [
   { id: "bike_theft", icon: "🚲", label: "Bike Theft" },
@@ -21,229 +9,155 @@ const incidentTypes = [
 
 export default function Woof() {
   const [selectedType, setSelectedType] = useState<string>("");
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
-  
-  const { data: userBadges } = useQuery<any[]>({
-    queryKey: ["/api/badges"],
-  });
+  const [location, setLocation] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
 
-  const form = useForm<InsertReport>({
-    resolver: zodResolver(insertReportSchema),
-    defaultValues: {
-      location: "",
-      description: "",
-      incidentType: "",
-      latitude: undefined,
-      longitude: undefined,
-    },
-  });
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!selectedType || !location || !description) {
+      alert("Please fill in all fields");
+      return;
+    }
 
-  const submitMutation = useMutation({
-    mutationFn: async (data: InsertReport) => {
-      const response = await apiRequest("POST", "/api/reports", data);
-      return await response.json();
-    },
-    onSuccess: (data) => {
-      toast({
-        title: "Report Submitted! 🎉",
-        description: `${data.message} ${data.newBadges?.length ? `You earned ${data.newBadges.length} new badges!` : ''}`,
+    try {
+      const response = await fetch("/api/reports", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          incidentType: selectedType,
+          location,
+          description,
+        }),
       });
-      form.reset();
-      setSelectedType("");
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-    },
-    onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
+
+      if (response.ok) {
+        alert("Report submitted successfully! You earned 10 Kibble Points!");
+        setSelectedType("");
+        setLocation("");
+        setDescription("");
+      } else {
+        alert("Failed to submit report. Please try again.");
       }
-      toast({
-        title: "Error",
-        description: "Failed to submit report. Please try again.",
-        variant: "destructive",
-      });
-    },
-  });
+    } catch (error) {
+      alert("Error submitting report. Please try again.");
+    }
+  };
 
   const handleGetCurrentLocation = () => {
     if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          form.setValue("latitude", position.coords.latitude);
-          form.setValue("longitude", position.coords.longitude);
-          form.setValue("location", `${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)}`);
-          toast({
-            title: "Location captured! 📍",
-            description: "Your current location has been added to the report.",
-          });
+          setLocation(`${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)}`);
+          alert("Location captured!");
         },
-        (error) => {
-          toast({
-            title: "Location Error",
-            description: "Could not get your location. Please enter it manually.",
-            variant: "destructive",
-          });
+        () => {
+          alert("Could not get your location. Please enter it manually.");
         }
       );
     } else {
-      toast({
-        title: "Location Not Supported",
-        description: "Geolocation is not supported by your browser.",
-        variant: "destructive",
-      });
+      alert("Geolocation is not supported by your browser.");
     }
   };
 
-  const onSubmit = (data: InsertReport) => {
-    submitMutation.mutate({
-      ...data,
-      incidentType: selectedType,
-    });
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-card dark:to-muted py-24">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
-              🐺
-            </div>
-            <h1 className="text-4xl font-bold text-foreground mb-4">Woof! Report an Incident</h1>
-            <p className="text-xl text-muted-foreground">Help keep your community safe by reporting suspicious activity</p>
+    <div className="min-h-screen bg-white text-black p-8 pt-24">
+      <div className="max-w-2xl mx-auto">
+        <div className="text-center mb-12">
+          <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+            🐺
           </div>
+          <h1 className="text-4xl font-bold mb-4 text-black">Woof! Report an Incident</h1>
+          <p className="text-xl text-gray-600">Help keep your community safe by reporting suspicious activity</p>
+        </div>
 
-          <Card className="bg-card rounded-3xl shadow-xl border border-border">
-            <CardContent className="p-8">
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                {/* Location Input */}
-                <div className="space-y-2">
-                  <Label className="flex items-center text-lg font-semibold text-card-foreground">
-                    <span className="mr-2">📍</span>
-                    Location
-                  </Label>
-                  <Input
-                    {...form.register("location")}
-                    placeholder="Enter address or use current location..."
-                    className="w-full px-4 py-3 rounded-xl"
-                    data-testid="input-location"
-                  />
-                  <Button
+        <div className="bg-blue-50 rounded-3xl shadow-xl border-2 border-blue-200 p-8">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Location Input */}
+            <div className="space-y-2">
+              <label className="flex items-center text-lg font-semibold text-black">
+                <span className="mr-2">📍</span>
+                Location
+              </label>
+              <input
+                type="text"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                placeholder="Enter address or use current location..."
+                className="w-full px-4 py-3 rounded-xl border-2 border-gray-300 text-black"
+                required
+              />
+              <button
+                type="button"
+                onClick={handleGetCurrentLocation}
+                className="text-blue-600 hover:text-blue-700 font-medium"
+              >
+                📍 Use My Current Location
+              </button>
+            </div>
+
+            {/* Incident Type */}
+            <div className="space-y-2">
+              <label className="flex items-center text-lg font-semibold text-black">
+                <span className="mr-2">🚨</span>
+                Incident Type
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                {incidentTypes.map((type) => (
+                  <button
+                    key={type.id}
                     type="button"
-                    variant="link"
-                    onClick={handleGetCurrentLocation}
-                    className="flex items-center text-blue-600 hover:text-blue-700 font-medium p-0"
-                    data-testid="button-current-location"
+                    onClick={() => setSelectedType(type.id)}
+                    className={`p-4 rounded-xl border-2 transition-all duration-200 text-left ${
+                      selectedType === type.id
+                        ? "border-blue-500 bg-blue-100"
+                        : "border-gray-300 bg-white hover:border-blue-500 hover:bg-blue-50"
+                    }`}
                   >
-                    📍 Use My Current Location
-                  </Button>
-                  {form.formState.errors.location && (
-                    <p className="text-red-500 text-sm">{form.formState.errors.location.message}</p>
-                  )}
-                </div>
+                    <div className="text-2xl mb-1">{type.icon}</div>
+                    <div className="font-medium text-black">{type.label}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
 
-                {/* Incident Type */}
-                <div className="space-y-2">
-                  <Label className="flex items-center text-lg font-semibold text-card-foreground">
-                    <span className="mr-2">🚨</span>
-                    Incident Type
-                  </Label>
-                  <div className="grid grid-cols-2 gap-3">
-                    {incidentTypes.map((type) => (
-                      <Button
-                        key={type.id}
-                        type="button"
-                        variant="outline"
-                        onClick={() => {
-                          setSelectedType(type.id);
-                          form.setValue("incidentType", type.id);
-                        }}
-                        className={`p-4 h-auto rounded-xl border-2 transition-all duration-200 text-left ${
-                          selectedType === type.id
-                            ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-                            : "border-border hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20"
-                        }`}
-                        data-testid={`button-incident-${type.id}`}
-                      >
-                        <div className="text-2xl mb-1">{type.icon}</div>
-                        <div className="font-medium">{type.label}</div>
-                      </Button>
-                    ))}
-                  </div>
-                  {form.formState.errors.incidentType && (
-                    <p className="text-red-500 text-sm">{form.formState.errors.incidentType.message}</p>
-                  )}
-                </div>
+            {/* Description */}
+            <div className="space-y-2">
+              <label className="flex items-center text-lg font-semibold text-black">
+                <span className="mr-2">📝</span>
+                Description
+              </label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={4}
+                placeholder="Describe what happened..."
+                className="w-full px-4 py-3 rounded-xl border-2 border-gray-300 text-black resize-none"
+                required
+              />
+            </div>
 
-                {/* Description */}
-                <div className="space-y-2">
-                  <Label className="flex items-center text-lg font-semibold text-card-foreground">
-                    <span className="mr-2">📝</span>
-                    Description
-                  </Label>
-                  <Textarea
-                    {...form.register("description")}
-                    rows={4}
-                    placeholder="Describe what happened... (AI will help categorize this automatically)"
-                    className="w-full px-4 py-3 rounded-xl resize-none"
-                    data-testid="textarea-description"
-                  />
-                  {form.formState.errors.description && (
-                    <p className="text-red-500 text-sm">{form.formState.errors.description.message}</p>
-                  )}
-                </div>
+            {/* AI Analysis Preview */}
+            <div className="bg-gray-100 rounded-xl p-4 border-l-4 border-blue-500">
+              <div className="flex items-center mb-2">
+                <span className="mr-2">🤖</span>
+                <span className="font-semibold text-gray-700">AI Analysis</span>
+              </div>
+              <p className="text-sm text-gray-600">Our AI will automatically analyze your description to categorize the incident and detect patterns in your area.</p>
+            </div>
 
-                {/* AI Analysis Preview */}
-                <div className="bg-muted/50 rounded-xl p-4 border-l-4 border-blue-500">
-                  <div className="flex items-center mb-2">
-                    <span className="mr-2">🤖</span>
-                    <span className="font-semibold text-muted-foreground">AI Analysis</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Our AI will automatically analyze your description to categorize the incident and detect patterns in your area.</p>
-                </div>
-
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  disabled={submitMutation.isPending}
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
-                  data-testid="button-submit-report"
-                >
-                  <span className="mr-2">🚀</span>
-                  {submitMutation.isPending ? "Submitting..." : "Submit Report & Earn 10 Kibble Points!"}
-                </Button>
-              </form>
-
-              {/* Recent Rewards */}
-              {userBadges && userBadges.length > 0 && (
-                <div className="mt-8 pt-6 border-t border-border">
-                  <h3 className="font-semibold text-card-foreground mb-4 flex items-center">
-                    <span className="mr-2">🎁</span>
-                    Your Latest Badges
-                  </h3>
-                  <div className="space-y-2">
-                    {userBadges.slice(0, 3).map((badge: any) => (
-                      <div key={badge.id} className="flex items-center justify-between bg-yellow-50 dark:bg-yellow-900/20 px-3 py-2 rounded-lg">
-                        <span className="text-sm flex items-center">
-                          <span className="mr-2">{badge.icon}</span>
-                          {badge.name}
-                        </span>
-                        <span className="text-xs bg-yellow-200 dark:bg-yellow-800 px-2 py-1 rounded">Badge!</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+            >
+              <span className="mr-2">🚀</span>
+              Submit Report & Earn 10 Kibble Points!
+            </button>
+          </form>
         </div>
       </div>
     </div>
