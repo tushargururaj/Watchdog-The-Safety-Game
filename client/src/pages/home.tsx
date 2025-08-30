@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import GameStats from "@/components/game-stats";
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   
   const { data: userBadges } = useQuery({
     queryKey: [`/api/users/${user?.id}/badges`],
@@ -18,10 +18,24 @@ export default function Home() {
     enabled: !!user?.id,
   });
 
+  // Debug: Show loading state while auth is loading
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 animate-pulse">
+            🐾
+          </div>
+          <p className="text-muted-foreground">Loading your dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Welcome Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-background dark:via-card dark:to-muted">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700 pt-24">
         <div className="container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto text-center">
             <div className="flex justify-center mb-6">
