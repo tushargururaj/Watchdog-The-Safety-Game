@@ -1,0 +1,119 @@
+Build a MERN stack web app called Watchdog – The Community Safety Game.
+The app should be simple, modern, and fun, with React (frontend), Express + MongoDB (backend), and integrations for Google Cloud NLP (AI) + Mapbox (map/heatmaps).
+
+The goal: turn community theft reporting into a game-like experience with points, badges, and leaderboards.
+
+🕹️ Core Game Loop
+
+Woof (Report an Incident)
+
+User fills a quick theft form (location, description).
+
+Backend uses Google NLP API to detect theft type.
+
+Report saved → user earns Kibble Points (+10).
+
+Random chance to unlock a badge (e.g. “Sharp-Eyed Reporter”).
+
+Sniff (Validate Others’ Reports)
+
+Users get micro-questions: “Did you notice this?” → Yes/No.
+
+Validation earns +5 points.
+
+Protect the Pack (Stay Safe)
+
+Users see Mapbox heatmap of thefts.
+
+Enter a hotspot → popup alert → bonus points if they acknowledge alert (“+3 Vigilance Points”).
+
+Climb the Pack Rankings (Leaderboard)
+
+Leaderboard ranks top players by points.
+
+Highlight top 3 → Gold, Silver, Bronze dog paw icons 🥇🥈🥉.
+
+Badges displayed next to usernames.
+
+🧩 Pages & Components
+Navbar
+
+Left: 🐾 Watchdog Game Logo.
+
+Right: links → Woof (Report), Sniff (Validate), Protect (Map), Leaderboard.
+
+Home Page
+
+Hero text:
+
+“Join the Pack. Protect your streets. Earn rewards.”
+
+Big CTA → “Start Playing” button.
+
+Woof Page (Report Theft)
+
+Fun, card-style form with emojis 📝📍.
+
+Submit → AI classifies theft → reward animation 🎉 (+10 points).
+
+Sniff Page (Validate Reports)
+
+Show 1 random recent report.
+
+Ask: “Do you confirm this happened?” (Yes/No).
+
+Earn +5 points if answered.
+
+Protect Page (Live Map)
+
+Mapbox heatmap.
+
+Side panel with recent incidents.
+
+Hotspot popup: “⚠️ High theft risk zone! +3 points for vigilance.”
+
+Leaderboard Page
+
+List of players with: avatar, username, points, badges.
+
+Top 3 → gold/silver/bronze paw prints 🐾.
+
+🎨 Design Guidelines
+
+Use cards, rounded corners (2xl), soft shadows.
+
+Buttons: playful, rounded, bold.
+
+Add fun emojis (🐾 🎉 🏆 🚨).
+
+Color palette: blue, orange, green (friendly, game-like).
+
+Must feel like a game, not a boring app.
+
+🔌 Backend APIs (Express + MongoDB)
+
+/report → save report + AI classify theft + award points.
+
+/validate → log validation response + award points.
+
+/reports → return all reports.
+
+/leaderboard → return ranked players.
+
+/badges → return user badges.
+
+🧠 AI Integration
+
+Google NLP → Extract keywords & theft type from reports.
+
+Optional clustering → detect hotspots for Mapbox alerts.
+
+⚡ Deliverables:
+
+Full MERN stack game-like app.
+
+AI-powered classification of thefts.
+
+Mapbox heatmap with alerts.
+
+Game mechanics: points, badges, leaderboard, alerts-as-bonus-points.
