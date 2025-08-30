@@ -29,22 +29,18 @@ function Router() {
     );
   }
 
+  // DEBUG: Always show Home page for testing
   return (
-    <Switch>
-      {!isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Navbar />
-          <Route path="/" component={Home} />
-          <Route path="/woof" component={Woof} />
-          <Route path="/sniff" component={Sniff} />
-          <Route path="/protect" component={Protect} />
-          <Route path="/leaderboard" component={Leaderboard} />
-        </>
-      )}
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <Navbar />
+      <Home />
+      {/* <Route path="/" component={Home} />
+      <Route path="/woof" component={Woof} />
+      <Route path="/sniff" component={Sniff} />
+      <Route path="/protect" component={Protect} />
+      <Route path="/leaderboard" component={Leaderboard} />
+      <Route component={NotFound} /> */}
+    </>
   );
 }
 
