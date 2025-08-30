@@ -1,0 +1,1036 @@
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchdog - The Community Safety Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+       theme: {
+         extend: {
+          borderRadius: {
+          lg: "var(--radius)",
+          md: "calc(var(--radius) - 2px)",
+          sm: "calc(var(--radius) - 4px)",
+          },
+          colors: {
+          background: "var(--background)",
+          foreground: "var(--foreground)",
+          card: {
+             DEFAULT: "var(--card)",
+             foreground: "var(--card-foreground)",
+          },
+          popover: {
+             DEFAULT: "var(--popover)",
+             foreground: "var(--popover-foreground)",
+          },
+          primary: {
+             DEFAULT: "var(--primary)",
+             foreground: "var(--primary-foreground)",
+          },
+          secondary: {
+             DEFAULT: "var(--secondary)",
+             foreground: "var(--secondary-foreground)",
+          },
+          muted: {
+             DEFAULT: "var(--muted)",
+             foreground: "var(--muted-foreground)",
+          },
+          accent: {
+             DEFAULT: "var(--accent)",
+             foreground: "var(--accent-foreground)",
+          },
+          destructive: {
+             DEFAULT: "var(--destructive)",
+             foreground: "var(--destructive-foreground)",
+          },
+          border: "var(--border)",
+          input: "var(--input)",
+          ring: "var(--ring)",
+          chart: {
+             "1": "var(--chart-1)",
+             "2": "var(--chart-2)",
+             "3": "var(--chart-3)",
+             "4": "var(--chart-4)",
+             "5": "var(--chart-5)",
+          }
+          },
+          fontFamily: {
+          sans: ["var(--font-sans)"],
+          serif: ["var(--font-serif)"],
+          mono: ["var(--font-mono)"],
+       }
+  },
+}
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --card: #fcfcfc;
+            --ring: hsl(0, 0%, 41.96%);
+            --input: #b5b5b5;
+            --muted: #e3e3e3;
+            --accent: hsl(0, 0%, 100%);
+            --border: #e8e8e8;
+            --radius: 0.8rem;
+            --shadow: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 1px 2px -1px hsl(9, 75%, 61% / 0.00);
+            --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+            --chart-2: hsl(159.7826, 100%, 36.0784%);
+            --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+            --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+            --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+            --popover: hsl(45, 25%, 97%);
+            --primary: #eb1a4e;
+            --sidebar: hsl(45, 25%, 97%);
+            --spacing: 0.25rem;
+            --font-mono: Menlo, monospace;
+            --font-sans: 'Poppins', sans-serif;
+            --secondary: #c4c4c4;
+            --shadow-lg: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 4px 6px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-md: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 2px 4px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-sm: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 1px 2px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-xl: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 8px 10px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-xs: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+            --background: #f0f0f0;
+            --font-serif: 'Poppins', sans-serif;
+            --foreground: #1a1a1a;
+            --shadow-2xl: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+            --shadow-2xs: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+            --destructive: hsl(0, 0%, 0%);
+            --sidebar-ring: hsl(9, 75%, 61%);
+            --sidebar-accent: hsl(25, 45%, 80%);
+            --sidebar-border: hsl(45, 15%, 80%);
+            --card-foreground: hsl(0, 0%, 0%);
+            --sidebar-primary: hsl(9, 75%, 61%);
+            --tracking-normal: 0em;
+            --muted-foreground: #212121;
+            --accent-foreground: hsl(0, 0%, 10.2%);
+            --popover-foreground: hsl(0, 0%, 100%);
+            --primary-foreground: #ffffff;
+            --sidebar-foreground: hsl(20, 14%, 17%);
+            --secondary-foreground: #1a1a1a;
+            --destructive-foreground: #ffffff;
+            --sidebar-accent-foreground: hsl(20, 14%, 17%);
+            --sidebar-primary-foreground: hsl(0, 0%, 100%);
+
+            /* Game colors */
+            --game-blue: #3B82F6;
+            --game-orange: #F59E0B;
+            --game-green: #10B981;
+        }
+
+        .dark {
+            --card: hsl(20, 14%, 8%);
+            --ring: hsl(9, 75%, 61%);
+            --input: hsl(20, 14%, 18%);
+            --muted: hsl(20, 14%, 15%);
+            --accent: hsl(25, 45%, 20%);
+            --border: hsl(20, 14%, 15%);
+            --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+            --chart-2: hsl(159.7826, 100%, 36.0784%);
+            --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+            --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+            --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+            --popover: hsl(20, 14%, 4%);
+            --primary: hsl(9, 75%, 61%);
+            --sidebar: hsl(20, 14%, 8%);
+            --secondary: hsl(30, 15%, 52%);
+            --background: hsl(20, 14%, 4%);
+            --foreground: hsl(45, 25%, 91%);
+            --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+            --sidebar-ring: hsl(9, 75%, 61%);
+            --sidebar-accent: hsl(25, 45%, 20%);
+            --sidebar-border: hsl(20, 14%, 15%);
+            --card-foreground: hsl(45, 25%, 85%);
+            --sidebar-primary: hsl(9, 75%, 61%);
+            --muted-foreground: hsl(45, 15%, 46%);
+            --accent-foreground: hsl(45, 25%, 85%);
+            --popover-foreground: hsl(45, 25%, 91%);
+            --primary-foreground: hsl(0, 0%, 100%);
+            --sidebar-foreground: hsl(45, 25%, 85%);
+            --secondary-foreground: hsl(0, 0%, 100%);
+            --destructive-foreground: hsl(0, 0%, 100%);
+            --sidebar-accent-foreground: hsl(45, 25%, 85%);
+            --sidebar-primary-foreground: hsl(0, 0%, 100%);
+        }
+
+        .pulse-effect {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.5s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans antialiased">
+    <!-- @COMPONENT: Navbar -->
+    <nav class="sticky top-0 z-50 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 border-b border-border">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-shield-dog text-white text-lg"></i>
+                    </div>
+                    <h1 class="text-xl font-bold text-foreground">🐾 Watchdog Game</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#woof" class="flex items-center space-x-2 text-muted-foreground hover:text-foreground transition-colors">
+                        <span>🐺</span>
+                        <span class="font-medium">Woof</span>
+                    </a>
+                    <a href="#sniff" class="flex items-center space-x-2 text-muted-foreground hover:text-foreground transition-colors">
+                        <span>👃</span>
+                        <span class="font-medium">Sniff</span>
+                    </a>
+                    <a href="#protect" class="flex items-center space-x-2 text-muted-foreground hover:text-foreground transition-colors">
+                        <span>🛡️</span>
+                        <span class="font-medium">Protect</span>
+                    </a>
+                    <a href="#leaderboard" class="flex items-center space-x-2 text-muted-foreground hover:text-foreground transition-colors">
+                        <span>🏆</span>
+                        <span class="font-medium">Leaderboard</span>
+                    </a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="hidden sm:flex items-center space-x-2 bg-accent px-3 py-1 rounded-full">
+                        <span class="text-lg">🦴</span>
+                        <span class="font-semibold text-accent-foreground" data-bind="user.kibblePoints">1,247</span>
+                    </div>
+                    <button class="md:hidden p-2 rounded-lg bg-accent text-accent-foreground">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navbar -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-background dark:via-card dark:to-muted">
+        <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25"></div>
+        <div class="container mx-auto px-4 py-24 relative">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="flex justify-center mb-8">
+                    <div class="relative">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 flex items-center justify-center text-4xl animate-pulse">
+                            🐾
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center bounce-in">
+                            ⭐
+                        </div>
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight">
+                    Join the Pack.<br>
+                    <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        Protect Your Streets.
+                    </span><br>
+                    <span class="text-3xl md:text-5xl text-muted-foreground">Earn Rewards.</span>
+                </h1>
+                
+                <p class="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Turn community safety into an engaging game! Report incidents, validate reports, stay alert, and climb the leaderboard while making your neighborhood safer. 🏆
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                    <button class="group bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-200">
+                        <span class="mr-2">🚀</span>
+                        Start Playing Now
+                    </button>
+                    <button class="group bg-card hover:bg-accent text-card-foreground border border-border px-8 py-4 rounded-2xl font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                        <span class="mr-2">📖</span>
+                        How It Works
+                    </button>
+                </div>
+
+                <!-- Game Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-card/50 backdrop-blur-sm border border-border rounded-2xl p-6 text-center">
+                        <div class="text-3xl mb-2">🏃‍♂️</div>
+                        <div class="text-2xl font-bold text-foreground" data-bind="stats.activeUsers">2,847</div>
+                        <div class="text-sm text-muted-foreground">Active Players</div>
+                    </div>
+                    <div class="bg-card/50 backdrop-blur-sm border border-border rounded-2xl p-6 text-center">
+                        <div class="text-3xl mb-2">📍</div>
+                        <div class="text-2xl font-bold text-foreground" data-bind="stats.reports">15,293</div>
+                        <div class="text-sm text-muted-foreground">Reports Filed</div>
+                    </div>
+                    <div class="bg-card/50 backdrop-blur-sm border border-border rounded-2xl p-6 text-center">
+                        <div class="text-3xl mb-2">🏅</div>
+                        <div class="text-2xl font-bold text-foreground" data-bind="stats.badges">487</div>
+                        <div class="text-sm text-muted-foreground">Badges Earned</div>
+                    </div>
+                    <div class="bg-card/50 backdrop-blur-sm border border-border rounded-2xl p-6 text-center">
+                        <div class="text-3xl mb-2">🛡️</div>
+                        <div class="text-2xl font-bold text-foreground" data-bind="stats.validations">8,912</div>
+                        <div class="text-sm text-muted-foreground">Validations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Game Features -->
+    <section id="features" class="py-24 bg-muted/30">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-foreground mb-4">🎮 How the Game Works</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Four fun ways to earn points, unlock badges, and protect your community</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Woof Feature -->
+                <div class="group bg-card rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-200">
+                        🐺
+                    </div>
+                    <h3 class="text-2xl font-bold text-card-foreground mb-4">Woof (Report)</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">Spot something suspicious? File a quick report and earn instant Kibble Points! AI automatically classifies the incident type.</p>
+                    <div class="flex items-center justify-between bg-accent/50 rounded-xl p-3">
+                        <span class="font-semibold text-accent-foreground">Reward</span>
+                        <span class="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-sm font-bold">+10 Points 🦴</span>
+                    </div>
+                </div>
+
+                <!-- Sniff Feature -->
+                <div class="group bg-card rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-200">
+                        👃
+                    </div>
+                    <h3 class="text-2xl font-bold text-card-foreground mb-4">Sniff (Validate)</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">Help verify others' reports with quick yes/no questions. Your validation helps keep the community data accurate.</p>
+                    <div class="flex items-center justify-between bg-accent/50 rounded-xl p-3">
+                        <span class="font-semibold text-accent-foreground">Reward</span>
+                        <span class="bg-green-400 text-green-900 px-3 py-1 rounded-full text-sm font-bold">+5 Points ✅</span>
+                    </div>
+                </div>
+
+                <!-- Protect Feature -->
+                <div class="group bg-card rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-200">
+                        🛡️
+                    </div>
+                    <h3 class="text-2xl font-bold text-card-foreground mb-4">Protect (Map)</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">View live heatmaps of incident reports. Get bonus points when you acknowledge entering high-risk zones.</p>
+                    <div class="flex items-center justify-between bg-accent/50 rounded-xl p-3">
+                        <span class="font-semibold text-accent-foreground">Reward</span>
+                        <span class="bg-orange-400 text-orange-900 px-3 py-1 rounded-full text-sm font-bold">+3 Vigilance 👀</span>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Feature -->
+                <div class="group bg-card rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-200">
+                        🏆
+                    </div>
+                    <h3 class="text-2xl font-bold text-card-foreground mb-4">Pack Rankings</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">Climb the leaderboard, unlock exclusive badges, and show off your community contribution achievements.</p>
+                    <div class="flex items-center justify-between bg-accent/50 rounded-xl p-3">
+                        <span class="font-semibold text-accent-foreground">Reward</span>
+                        <span class="bg-purple-400 text-purple-900 px-3 py-1 rounded-full text-sm font-bold">Badges 🏅</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Game Features -->
+
+    <!-- @COMPONENT: Woof Page (Report Form) -->
+    <section id="woof" class="py-24 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-card dark:to-muted">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                        🐺
+                    </div>
+                    <h2 class="text-4xl font-bold text-foreground mb-4">Woof! Report an Incident</h2>
+                    <p class="text-xl text-muted-foreground">Help keep your community safe by reporting suspicious activity</p>
+                </div>
+
+                <div class="bg-card rounded-3xl p-8 shadow-xl border border-border">
+                    <form class="space-y-6" data-event="submit:handleReportSubmit">
+                        <!-- Location Input -->
+                        <div class="space-y-2">
+                            <label class="flex items-center text-lg font-semibold text-card-foreground">
+                                <span class="mr-2">📍</span>
+                                Location
+                            </label>
+                            <input 
+                                type="text" 
+                                placeholder="Enter address or use current location..."
+                                class="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                data-mock="true"
+                                data-bind="report.location"
+                            />
+                            <button type="button" class="flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                                <i class="fas fa-location-arrow mr-2"></i>
+                                Use My Current Location
+                            </button>
+                        </div>
+
+                        <!-- Incident Type -->
+                        <div class="space-y-2">
+                            <label class="flex items-center text-lg font-semibold text-card-foreground">
+                                <span class="mr-2">🚨</span>
+                                Incident Type
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" class="p-4 rounded-xl border-2 border-border hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-200 text-left">
+                                    <div class="text-2xl mb-1">🚲</div>
+                                    <div class="font-medium">Bike Theft</div>
+                                </button>
+                                <button type="button" class="p-4 rounded-xl border-2 border-border hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-all duration-200 text-left">
+                                    <div class="text-2xl mb-1">🚗</div>
+                                    <div class="font-medium">Car Break-in</div>
+                                </button>
+                                <button type="button" class="p-4 rounded-xl border-2 border-border hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-900/20 transition-all duration-200 text-left">
+                                    <div class="text-2xl mb-1">🏠</div>
+                                    <div class="font-medium">Burglary</div>
+                                </button>
+                                <button type="button" class="p-4 rounded-xl border-2 border-border hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-left">
+                                    <div class="text-2xl mb-1">👤</div>
+                                    <div class="font-medium">Suspicious Activity</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="space-y-2">
+                            <label class="flex items-center text-lg font-semibold text-card-foreground">
+                                <span class="mr-2">📝</span>
+                                Description
+                            </label>
+                            <textarea 
+                                rows="4"
+                                placeholder="Describe what happened... (AI will help categorize this automatically)"
+                                class="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+                                data-mock="true"
+                                data-bind="report.description"
+                            ></textarea>
+                        </div>
+
+                        <!-- AI Analysis Preview -->
+                        <div class="bg-muted/50 rounded-xl p-4 border-l-4 border-blue-500">
+                            <div class="flex items-center mb-2">
+                                <span class="mr-2">🤖</span>
+                                <span class="font-semibold text-muted-foreground">AI Analysis</span>
+                            </div>
+                            <p class="text-sm text-muted-foreground">Our AI will automatically analyze your description to categorize the incident and detect patterns in your area.</p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                            data-event="click:submitReport"
+                        >
+                            <span class="mr-2">🚀</span>
+                            Submit Report & Earn 10 Kibble Points!
+                        </button>
+                    </form>
+
+                    <!-- Recent Rewards -->
+                    <div class="mt-8 pt-6 border-t border-border">
+                        <h3 class="font-semibold text-card-foreground mb-4 flex items-center">
+                            <span class="mr-2">🎁</span>
+                            Recent Rewards
+                        </h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between bg-yellow-50 dark:bg-yellow-900/20 px-3 py-2 rounded-lg">
+                                <span class="text-sm">Sharp-Eyed Reporter Badge</span>
+                                <span class="text-xs bg-yellow-200 dark:bg-yellow-800 px-2 py-1 rounded">New!</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-blue-50 dark:bg-blue-900/20 px-3 py-2 rounded-lg">
+                                <span class="text-sm">+10 Kibble Points</span>
+                                <span class="text-xs text-muted-foreground">2 mins ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Woof Page -->
+
+    <!-- @COMPONENT: Sniff Page (Validation) -->
+    <section id="sniff" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                        👃
+                    </div>
+                    <h2 class="text-4xl font-bold text-foreground mb-4">Sniff Out the Truth</h2>
+                    <p class="text-xl text-muted-foreground">Help validate community reports and earn points for accurate assessments</p>
+                </div>
+
+                <div class="bg-card rounded-3xl p-8 shadow-xl border border-border">
+                    <!-- Validation Task -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold text-card-foreground">Validation Task #247</h3>
+                            <div class="bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300 px-3 py-1 rounded-full text-sm font-medium">
+                                +5 Points Available
+                            </div>
+                        </div>
+
+                        <div class="bg-muted/30 rounded-2xl p-6 mb-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center text-xl">
+                                    🚲
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <h4 class="font-semibold text-card-foreground">Bike Theft Report</h4>
+                                        <span class="bg-orange-100 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300 px-2 py-1 rounded text-xs font-medium">AI Classified</span>
+                                    </div>
+                                    <p class="text-muted-foreground mb-3">"Someone stole my blue mountain bike from outside the coffee shop on Main Street. It was locked with a chain lock but they cut right through it. Happened around 2 PM today."</p>
+                                    <div class="flex items-center space-x-4 text-sm text-muted-foreground">
+                                        <span>📍 Main Street Coffee</span>
+                                        <span>⏰ 15 minutes ago</span>
+                                        <span>👤 @SafetySeeker47</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-card-foreground mb-4 text-center">
+                                Does this report seem legitimate and accurate? 🤔
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button 
+                                    class="bg-green-500 hover:bg-green-600 text-white px-6 py-4 rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                                    data-event="click:validatePositive"
+                                >
+                                    <span class="mr-2">✅</span>
+                                    Yes, Legitimate
+                                </button>
+                                <button 
+                                    class="bg-red-500 hover:bg-red-600 text-white px-6 py-4 rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                                    data-event="click:validateNegative"
+                                >
+                                    <span class="mr-2">❌</span>
+                                    Seems Suspicious
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button class="text-muted-foreground hover:text-foreground font-medium">
+                                Skip This Validation →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Validation Stats -->
+                    <div class="bg-muted/20 rounded-2xl p-6 border-t border-border">
+                        <h3 class="font-semibold text-card-foreground mb-4 flex items-center">
+                            <span class="mr-2">📊</span>
+                            Your Validation Stats
+                        </h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-600" data-bind="validation.correct">87</div>
+                                <div class="text-sm text-muted-foreground">Correct</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-red-500" data-bind="validation.incorrect">12</div>
+                                <div class="text-sm text-muted-foreground">Incorrect</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-blue-600" data-bind="validation.accuracy">87.9%</div>
+                                <div class="text-sm text-muted-foreground">Accuracy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Sniff Page -->
+
+    <!-- @COMPONENT: Protect Page (Map View) -->
+    <section id="protect" class="py-24 bg-muted/20">
+        <div class="container mx-auto px-4">
+            <div class="mb-12 text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                    🛡️
+                </div>
+                <h2 class="text-4xl font-bold text-foreground mb-4">Protect Mode - Live Safety Map</h2>
+                <p class="text-xl text-muted-foreground">Stay aware of incident patterns and hotspots in your area</p>
+            </div>
+
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Map Container -->
+                <div class="lg:col-span-3">
+                    <div class="bg-card rounded-3xl shadow-xl border border-border overflow-hidden">
+                        <div class="p-6 border-b border-border">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-semibold text-card-foreground">Live Incident Heatmap</h3>
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                        <span class="text-sm text-muted-foreground">Low Risk</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                                        <span class="text-sm text-muted-foreground">Medium Risk</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                                        <span class="text-sm text-muted-foreground">High Risk</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Placeholder with Interactive Elements -->
+                        <div class="relative h-96 map-container bg-gradient-to-br from-blue-100 to-purple-200 dark:from-blue-900 dark:to-purple-900">
+                            <!-- @FUNCTIONALITY: Implement Mapbox integration for real heatmap visualization -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-4xl mb-4">🗺️</div>
+                                    <p class="text-lg font-medium text-gray-700 dark:text-gray-300">Interactive Mapbox Heatmap</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Integration with real-time incident data</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Mock Hotspot Alerts -->
+                            <div class="absolute top-4 left-4 bg-red-500 text-white px-4 py-2 rounded-xl shadow-lg pulse-effect">
+                                <div class="flex items-center space-x-2">
+                                    <span>⚠️</span>
+                                    <span class="font-semibold">High Risk Zone Detected</span>
+                                </div>
+                            </div>
+                            
+                            <div class="absolute bottom-4 right-4">
+                                <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-xl font-semibold shadow-lg">
+                                    <span class="mr-2">👀</span>
+                                    Acknowledge Alert (+3 Points)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Incidents Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-card rounded-3xl p-6 shadow-xl border border-border">
+                        <h3 class="font-semibold text-card-foreground mb-6 flex items-center">
+                            <span class="mr-2">📍</span>
+                            Recent Incidents
+                        </h3>
+
+                        <div class="space-y-4">
+                            <!-- @MAP: recentIncidents.map(incident => ( -->
+                            <div class="border border-border rounded-xl p-4 hover:bg-accent/50 transition-colors">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-sm">🚲</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-sm text-card-foreground">Bike Theft</div>
+                                        <div class="text-xs text-muted-foreground">2 mins ago</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-muted-foreground mb-2">Main Street & 5th Ave</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-300 px-2 py-1 rounded">High Risk</span>
+                                    <button class="text-xs text-blue-600 hover:text-blue-700 font-medium">View</button>
+                                </div>
+                            </div>
+
+                            <div class="border border-border rounded-xl p-4 hover:bg-accent/50 transition-colors">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <div class="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center text-sm">🚗</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-sm text-card-foreground">Car Break-in</div>
+                                        <div class="text-xs text-muted-foreground">15 mins ago</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-muted-foreground mb-2">Park Plaza Lot</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs bg-yellow-100 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-300 px-2 py-1 rounded">Medium Risk</span>
+                                    <button class="text-xs text-blue-600 hover:text-blue-700 font-medium">View</button>
+                                </div>
+                            </div>
+
+                            <div class="border border-border rounded-xl p-4 hover:bg-accent/50 transition-colors">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-sm">👤</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-sm text-card-foreground">Suspicious Activity</div>
+                                        <div class="text-xs text-muted-foreground">1 hour ago</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-muted-foreground mb-2">Elm Street Park</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300 px-2 py-1 rounded">Low Risk</span>
+                                    <button class="text-xs text-blue-600 hover:text-blue-700 font-medium">View</button>
+                                </div>
+                            </div>
+                            <!-- @END_MAP -->
+                        </div>
+
+                        <!-- Alert Preferences -->
+                        <div class="mt-6 pt-6 border-t border-border">
+                            <h4 class="font-semibold text-card-foreground mb-4 text-sm">Alert Preferences</h4>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-3 rounded">
+                                    <span class="text-sm text-card-foreground">High Risk Zones</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-3 rounded">
+                                    <span class="text-sm text-card-foreground">Nearby Incidents</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 rounded">
+                                    <span class="text-sm text-card-foreground">Weekly Summaries</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Protect Page -->
+
+    <!-- @COMPONENT: Leaderboard -->
+    <section id="leaderboard" class="py-24 bg-gradient-to-br from-purple-50 to-pink-100 dark:from-card dark:to-muted">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                        🏆
+                    </div>
+                    <h2 class="text-4xl font-bold text-foreground mb-4">Pack Rankings</h2>
+                    <p class="text-xl text-muted-foreground">Top community guardians making their neighborhoods safer</p>
+                </div>
+
+                <div class="bg-card rounded-3xl shadow-2xl border border-border overflow-hidden">
+                    <!-- Top 3 Winners -->
+                    <div class="bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 p-8">
+                        <div class="flex items-end justify-center space-x-8">
+                            <!-- 2nd Place -->
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">👤</div>
+                                <div class="text-white font-bold" data-bind="leaderboard.second.name">SafetySeeker</div>
+                                <div class="text-purple-100 text-sm mb-2" data-bind="leaderboard.second.points">2,847 points</div>
+                                <div class="text-6xl">🥈</div>
+                            </div>
+
+                            <!-- 1st Place -->
+                            <div class="text-center transform scale-110">
+                                <div class="w-20 h-20 bg-yellow-400 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👤</div>
+                                <div class="text-white font-bold text-lg" data-bind="leaderboard.first.name">GuardianPro</div>
+                                <div class="text-purple-100 mb-2" data-bind="leaderboard.first.points">4,293 points</div>
+                                <div class="text-7xl">🥇</div>
+                                <div class="text-yellow-300 text-sm font-medium">Community Hero</div>
+                            </div>
+
+                            <!-- 3rd Place -->
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-orange-300 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">👤</div>
+                                <div class="text-white font-bold" data-bind="leaderboard.third.name">WatchfulEye</div>
+                                <div class="text-purple-100 text-sm mb-2" data-bind="leaderboard.third.points">2,156 points</div>
+                                <div class="text-6xl">🥉</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard List -->
+                    <div class="p-8">
+                        <div class="space-y-4">
+                            <!-- @MAP: leaderboard.slice(3).map((player, index) => ( -->
+                            <div class="flex items-center space-x-4 p-4 rounded-2xl bg-muted/20 hover:bg-muted/40 transition-colors">
+                                <div class="w-8 text-center font-bold text-muted-foreground">4</div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                                    ST
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-semibold text-card-foreground" data-bind="player.name">StreetWatcher</div>
+                                    <div class="text-sm text-muted-foreground">Active Reporter • 47 validations</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-blue-100 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 px-2 py-1 rounded text-xs">🔍 Detective</span>
+                                    <span class="bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300 px-2 py-1 rounded text-xs">👁️ Eagle Eye</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-card-foreground" data-bind="player.points">1,892</div>
+                                    <div class="text-sm text-muted-foreground">points</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 rounded-2xl bg-muted/20 hover:bg-muted/40 transition-colors">
+                                <div class="w-8 text-center font-bold text-muted-foreground">5</div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white font-bold">
+                                    NH
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-semibold text-card-foreground" data-bind="player.name">NeighborHero</div>
+                                    <div class="text-sm text-muted-foreground">Community Builder • 23 reports</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-orange-100 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300 px-2 py-1 rounded text-xs">🛡️ Guardian</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-card-foreground" data-bind="player.points">1,643</div>
+                                    <div class="text-sm text-muted-foreground">points</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 rounded-2xl bg-muted/20 hover:bg-muted/40 transition-colors">
+                                <div class="w-8 text-center font-bold text-muted-foreground">6</div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold">
+                                    CS
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-semibold text-card-foreground" data-bind="player.name">CommunitySafe</div>
+                                    <div class="text-sm text-muted-foreground">Validator • 89 validations</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-purple-100 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 px-2 py-1 rounded text-xs">🎯 Sharp Shooter</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-card-foreground" data-bind="player.points">1,521</div>
+                                    <div class="text-sm text-muted-foreground">points</div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP -->
+
+                            <!-- Current User -->
+                            <div class="flex items-center space-x-4 p-4 rounded-2xl bg-primary/10 border-2 border-primary/20">
+                                <div class="w-8 text-center font-bold text-primary">12</div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-primary to-pink-500 rounded-full flex items-center justify-center text-white font-bold">
+                                    ME
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-semibold text-primary">You</div>
+                                    <div class="text-sm text-muted-foreground">Rising Guardian • 12 reports</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300 px-2 py-1 rounded text-xs">🌟 Newbie</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-primary" data-bind="currentUser.points">1,247</div>
+                                    <div class="text-sm text-muted-foreground">points</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badge Gallery -->
+                <div class="mt-12">
+                    <h3 class="text-2xl font-bold text-foreground mb-8 text-center">🏅 Available Badges</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        <div class="bg-card rounded-2xl p-4 text-center border border-border">
+                            <div class="text-3xl mb-2">🔍</div>
+                            <div class="font-medium text-sm text-card-foreground">Detective</div>
+                            <div class="text-xs text-muted-foreground">10 reports</div>
+                        </div>
+                        <div class="bg-card rounded-2xl p-4 text-center border border-border">
+                            <div class="text-3xl mb-2">👁️</div>
+                            <div class="font-medium text-sm text-card-foreground">Eagle Eye</div>
+                            <div class="text-xs text-muted-foreground">50 validations</div>
+                        </div>
+                        <div class="bg-card rounded-2xl p-4 text-center border border-border">
+                            <div class="text-3xl mb-2">🛡️</div>
+                            <div class="font-medium text-sm text-card-foreground">Guardian</div>
+                            <div class="text-xs text-muted-foreground">25 reports</div>
+                        </div>
+                        <div class="bg-card rounded-2xl p-4 text-center border border-border">
+                            <div class="text-3xl mb-2">🏆</div>
+                            <div class="font-medium text-sm text-card-foreground">Champion</div>
+                            <div class="text-xs text-muted-foreground">Top 10</div>
+                        </div>
+                        <div class="bg-card rounded-2xl p-4 text-center border border-border">
+                            <div class="text-3xl mb-2">⭐</div>
+                            <div class="font-medium text-sm text-card-foreground">Rising Star</div>
+                            <div class="text-xs text-muted-foreground">First week</div>
+                        </div>
+                        <div class="bg-card rounded-2xl p-4 text-center border border-border">
+                            <div class="text-3xl mb-2">🎯</div>
+                            <div class="font-medium text-sm text-card-foreground">Sharp Shooter</div>
+                            <div class="text-xs text-muted-foreground">90% accuracy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Leaderboard -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-card border-t border-border py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="md:col-span-2">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                                <i class="fas fa-shield-dog text-white text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-card-foreground">🐾 Watchdog Game</h3>
+                        </div>
+                        <p class="text-muted-foreground mb-6 leading-relaxed">
+                            Making community safety engaging through gamification. Join thousands of players protecting their neighborhoods and earning rewards for vigilance.
+                        </p>
+                        <div class="flex space-x-4">
+                            <button class="w-10 h-10 bg-blue-500 hover:bg-blue-600 rounded-lg flex items-center justify-center text-white transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </button>
+                            <button class="w-10 h-10 bg-purple-500 hover:bg-purple-600 rounded-lg flex items-center justify-center text-white transition-colors">
+                                <i class="fab fa-discord"></i>
+                            </button>
+                            <button class="w-10 h-10 bg-green-500 hover:bg-green-600 rounded-lg flex items-center justify-center text-white transition-colors">
+                                <i class="fab fa-telegram"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-card-foreground mb-4">Game Features</h4>
+                        <ul class="space-y-2 text-muted-foreground">
+                            <li><a href="#woof" class="hover:text-foreground transition-colors">🐺 Woof (Report)</a></li>
+                            <li><a href="#sniff" class="hover:text-foreground transition-colors">👃 Sniff (Validate)</a></li>
+                            <li><a href="#protect" class="hover:text-foreground transition-colors">🛡️ Protect (Map)</a></li>
+                            <li><a href="#leaderboard" class="hover:text-foreground transition-colors">🏆 Leaderboard</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-card-foreground mb-4">Support</h4>
+                        <ul class="space-y-2 text-muted-foreground">
+                            <li><a href="#" class="hover:text-foreground transition-colors">Help Center</a></li>
+                            <li><a href="#" class="hover:text-foreground transition-colors">Community Guidelines</a></li>
+                            <li><a href="#" class="hover:text-foreground transition-colors">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-foreground transition-colors">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-border pt-8 mt-8">
+                    <div class="flex flex-col md:flex-row items-center justify-between">
+                        <p class="text-muted-foreground text-sm">
+                            © 2024 Watchdog Game. Making communities safer, one report at a time.
+                        </p>
+                        <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                            <span class="text-sm text-muted-foreground">Powered by</span>
+                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                <span>🧠 Google NLP</span>
+                                <span>•</span>
+                                <span>🗺️ Mapbox</span>
+                                <span>•</span>
+                                <span>⚡ MERN Stack</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Mock interactive elements for demonstration
+            
+            // Point counter animation
+            function animatePoints(element, newValue) {
+                const currentValue = parseInt(element.textContent.replace(/,/g, ''));
+                const increment = Math.ceil((newValue - currentValue) / 30);
+                let current = currentValue;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= newValue) {
+                        current = newValue;
+                        clearInterval(timer);
+                    }
+                    element.textContent = current.toLocaleString();
+                }, 50);
+            }
+            
+            // Mobile menu toggle
+            document.addEventListener('DOMContentLoaded', function() {
+                const mobileMenuButton = document.querySelector('button.md\\:hidden');
+                const navigation = document.querySelector('nav .hidden.md\\:flex');
+                
+                if (mobileMenuButton && navigation) {
+                    mobileMenuButton.addEventListener('click', function() {
+                        navigation.classList.toggle('hidden');
+                    });
+                }
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Report form interaction
+            const reportForm = document.querySelector('form[data-event*="handleReportSubmit"]');
+            if (reportForm) {
+                reportForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement report submission logic
+                    console.log('Report submitted - integrate with backend API');
+                });
+            }
+
+            // Validation buttons
+            document.querySelectorAll('button[data-event*="validate"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    // TODO: Implement validation logic
+                    console.log('Validation response:', this.dataset.event);
+                });
+            });
+
+            // Initialize demo data
+            setTimeout(() => {
+                const kibbleElement = document.querySelector('[data-bind="user.kibblePoints"]');
+                if (kibbleElement) {
+                    animatePoints(kibbleElement, 1250);
+                }
+            }, 1000);
+        })();
+    </script>
+</body>
+</html>
